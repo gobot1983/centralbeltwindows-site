@@ -193,6 +193,7 @@ const ld = {
   vatID:'GB'+VAT,identifier:CONO
 };
 
+const CSSV = (await import('node:crypto')).createHash('md5').update(css).digest('hex').slice(0,8);
 function page({path,title,desc,body,active,extraHead=''}){
   return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${SITE}${path}">
@@ -200,7 +201,7 @@ function page({path,title,desc,body,active,extraHead=''}){
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/site.css?v=${CSSV}">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>${extraHead}</head><body>
 ${header(active)}<main id="main">${body}</main>${footer}
 <div class="sticky-call"><a class="btn btn-p" href="tel:${TELH}">Call</a><a class="btn btn-d" href="sms:${MOBH}">Text</a><a class="btn btn-d" href="/contact">Quote</a></div>
