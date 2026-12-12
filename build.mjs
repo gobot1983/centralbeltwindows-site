@@ -53,16 +53,16 @@ const heroArt = `<svg class="hero-art" viewBox="0 0 640 460" preserveAspectRatio
 </svg>`;
 
 const header = (active) => `<a class="skip" href="#main">Skip to content</a>
-<div class="topbar"><div class="wrap topbar-in"><span>Windows &amp; doors from Glasgow to Edinburgh</span><span class="tb-links"><a href="/areas">Areas we cover</a><a href="/misted-window-repair">Repairs</a><a class="tb-tel" href="tel:${TELH}">${TEL}</a></span></div></div>
+<div class="topbar"><div class="wrap topbar-in"><span>Windows &amp; doors from Glasgow to Edinburgh</span><span class="tb-links"><a href="/areas">Areas we cover</a><a href="/double-glazing-unit-replacement">Repairs</a><a class="tb-tel" href="tel:${TELH}">${TEL}</a></span></div></div>
 <header class="wrap hdr"><a class="logo" href="/" aria-label="${NAME} home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="2" width="30" height="30" rx="7" fill="#0F6E6E"/><path d="M9 9h16v16H9zM17 9v16M9 17h8" stroke="#fff" stroke-width="2.4" fill="none"/></svg><span>Central Belt<b>Windows</b></span></a>
-<nav aria-label="Main" class="nav">${[['/windows','Windows'],['/doors','Doors'],['/roof-windows','Roof windows'],['/misted-window-repair','Repairs'],['/our-work','Our work'],['/areas','Areas'],['/contact','Contact']].map(([h,t])=>`<a href="${h}"${active===h?' aria-current="page"':''}>${t}</a>`).join('')}</nav>
+<nav aria-label="Main" class="nav">${[['/windows','Windows'],['/sash-and-case-windows','Sash & case'],['/doors','Doors'],['/roof-windows','Roof windows'],['/double-glazing-unit-replacement','Repairs'],['/our-work','Our work'],['/areas','Areas'],['/contact','Contact']].map(([h,t])=>`<a href="${h}"${active===h?' aria-current="page"':''}>${t}</a>`).join('')}</nav>
 <a class="btn btn-p hdr-cta" href="/contact">Request a quote</a></header>`;
 
 const footer = `<section class="cta-band"><div class="wrap cta-in"><h2>Get your windows and doors sorted</h2><p>Call, text or email. Tell us what you need and your postcode.</p><div class="row"><a class="btn btn-w" href="tel:${TELH}">Call ${TEL}</a><a class="btn btn-o" href="sms:${MOBH}">Text ${MOB}</a></div></div></section>
 <footer class="ftr"><div class="wrap ftr-grid">
-<div><strong>Windows</strong><a href="/windows">Replacement windows</a><a href="/windows#styles">Casement &amp; tilt and turn</a><a href="/misted-window-repair">Misted glass repair</a></div>
-<div><strong>Doors &amp; roofs</strong><a href="/doors">Front &amp; back doors</a><a href="/doors#patio">Patio &amp; bifold doors</a><a href="/roof-windows">Velux &amp; roof windows</a></div>
-<div><strong>Help</strong><a href="/our-work">Our work</a><a href="/areas">Areas we cover</a><a href="/contact">Contact us</a><a href="/privacy">Privacy</a></div>
+<div><strong>Windows</strong><a href="/windows">Replacement windows</a><a href="/sash-and-case-windows">Sash and case windows</a><a href="/upvc-window-repairs">uPVC window repairs</a><a href="/double-glazing-unit-replacement">Misted glass repair</a></div>
+<div><strong>Doors &amp; roofs</strong><a href="/doors">Front &amp; back doors</a><a href="/upvc-door-repairs">uPVC door repairs</a><a href="/roof-windows">Velux &amp; roof windows</a></div>
+<div><strong>Help</strong><a href="/our-work">Our work</a><a href="/double-glazing-west-lothian">Double glazing West Lothian</a><a href="/areas">Areas we cover</a><a href="/contact">Contact us</a><a href="/privacy">Privacy</a></div>
 <div><strong>Contact</strong><a href="tel:${TELH}">${TEL}</a><a href="tel:${MOBH}">${MOB}</a><a href="mailto:${EMAIL}">${EMAIL}</a></div>
 </div><div class="wrap legal">${NAME} is a trading name of ${CO}, registered in Scotland, company no. ${CONO}. Registered office: ${ADDR}. VAT no. ${VAT}.</div></footer>`;
 
@@ -193,27 +193,30 @@ details p{color:var(--mute);margin-top:10px}
 .checklist{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .checklist li{display:flex;gap:10px;align-items:flex-start}.checklist svg{color:var(--teal);flex:none;margin-top:3px}
 .sticky-call{display:none}
+.prose-sec{padding-top:clamp(36px,5vw,56px);padding-bottom:0}.prose ul{padding-left:1.2em}.prose h3{font-size:19px;margin:22px 0 6px}.prose a{font-weight:600}.src{font-size:14px;color:var(--mute)!important}
 @media(max-width:600px){.sticky-call{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;gap:8px;padding:10px max(16px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}.sticky-call .btn{flex:1;min-height:46px;padding:0 10px}body{padding-bottom:70px}}`;
 
+const tick0=1;
 const tick = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
 
 const ld = {
   '@context':'https://schema.org','@type':'HomeAndConstructionBusiness',name:NAME,legalName:CO,url:SITE+'/',telephone:TELH,email:EMAIL,
   address:{'@type':'PostalAddress',streetAddress:'32 Deans South, Deans',addressLocality:'Livingston',postalCode:'EH54 8DP',addressRegion:'West Lothian',addressCountry:'GB'},
   areaServed:['West Lothian','Falkirk','North Lanarkshire','Edinburgh','Glasgow'].map(n=>({'@type':'AdministrativeArea',name:n})),
-  vatID:'GB'+VAT,identifier:CONO
+  vatID:'GB'+VAT,identifier:CONO,image:SITE+'/img/stone-cottage-sash.webp',logo:SITE+'/img/apple-touch-icon.png',foundingDate:'2012-03-19',knowsAbout:['Replacement windows','Sash and case windows','Composite doors','Velux roof windows','Double glazing unit replacement','uPVC door repairs','uPVC window repairs']
 };
 
 const CSSV = (await import('node:crypto')).createHash('md5').update(css).digest('hex').slice(0,8);
-function page({path,title,desc,body,active,extraHead=''}){
+function page({path,title,desc,body,active,extraHead='',image='stone-cottage-sash',crumb=null,preload=null}){
+  const bc = crumb ? `<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:SITE+'/'},{'@type':'ListItem',position:2,name:crumb,item:SITE+path}]})}</script>` : '';
   return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${SITE}${path}">
-<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${SITE}${path}"><meta property="og:type" content="website"><meta name="theme-color" content="#0F6E6E">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${SITE}${path}"><meta property="og:type" content="website"><meta property="og:image" content="${SITE}/img/${image}.webp"><meta property="og:image:alt" content="${esc(ALT[image]||NAME)}"><meta property="og:site_name" content="${NAME}"><meta property="og:locale" content="en_GB"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0F6E6E">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">${preload?`<link rel="preload" as="image" href="/img/${preload}.webp" fetchpriority="high">`:''}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="/site.css?v=${CSSV}">
-<script type="application/ld+json">${JSON.stringify(ld)}</script>${extraHead}</head><body>
+<script type="application/ld+json">${JSON.stringify(ld)}</script>${bc}${extraHead}</head><body>
 ${header(active)}<main id="main">${body}</main>${footer}
 <div class="sticky-call"><a class="btn btn-p" href="tel:${TELH}">Call</a><a class="btn btn-d" href="sms:${MOBH}">Text</a><a class="btn btn-d" href="/contact">Quote</a></div>
 </body></html>`;
@@ -224,6 +227,162 @@ const pagehead = (crumb, k, h1, intro, art, ctas) => `<section class="pagehead">
 const ctaPair = (what) => `<a class="btn btn-p" href="${quote(what)}">Email for a quote</a><a class="btn btn-d" href="tel:${TELH}">Call ${TEL}</a>`;
 const faq = (items) => `<section class="wrap sec"><div class="two"><div><h2>Common questions</h2><p class="lead">Can't find the answer? Call <a href="tel:${TELH}">${TEL}</a>.</p></div><div>${items.map(([q,a],i)=>`<details${i===0?' open':''}><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section>`;
 const faqLd = (items) => `<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:items.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))})}</script>`;
+
+// ---------- SEO CONTENT ----------
+const prose = (h, body, id='') => `<section class="wrap sec prose-sec"${id?` id="${id}"`:''}><div class="prose"><h2>${h}</h2>${body}</div></section>`;
+const twoCol = (h, lead, items) => `<section class="mist sec"><div class="wrap two"><div><h2>${h}</h2>${lead?`<p class="lead">${lead}</p>`:''}</div><ul class="checklist">${items.map(t=>`<li>${tick}<span>${t}</span></li>`).join('')}</ul></div></section>`;
+const cardsSec = (h, lead, items, cls='') => `<section class="wrap sec ${cls}"><h2>${h}</h2>${lead?`<p class="lead">${lead}</p>`:''}<div class="cards">${items.map(([i,t,d])=>`<div class="card">${icon(i,44)}<h3>${t}</h3><p>${d}</p></div>`).join('')}</div></section>`;
+const related = (here) => {
+  const all=[['/windows','casement','Replacement windows','uPVC and aluminium windows made to measure.'],['/sash-and-case-windows','sash','Sash and case windows','New sash windows for tenements and older homes.'],['/doors','door','Composite doors','Front, back, French, patio and bifold doors.'],['/roof-windows','roof','Velux and roof windows','Replacement and new roof windows.'],['/double-glazing-unit-replacement','drop','Double glazing unit replacement','Misted or broken glass, frame kept.'],['/upvc-window-repairs','wind','uPVC window repairs','Handles, hinges, locks and draughts.'],['/upvc-door-repairs','lock','uPVC door repairs','Locks, mechanisms, handles and alignment.']];
+  return `<section class="mist sec"><div class="wrap"><h2>Related services</h2><p class="lead">Everything we do on windows and doors.</p><div class="cards">${all.filter(a=>a[0]!==here).map(([h,i,t,d])=>`<a class="card" href="${h}">${icon(i,40)}<h3>${t}</h3><p>${d}</p><span class="more">More →</span></a>`).join('')}</div></div></section>`;
+};
+const rules = `<p>In Scotland, replacing a window or door like for like in an existing house does not normally need a building warrant, but the new window must still meet the building standards. In practice that means:</p>
+<ul><li><b>Energy:</b> replacement windows, doors and rooflights should reach a U-value of 1.6 W/m²K or better.</li><li><b>Safety glass:</b> glazing less than 800 mm above the floor must be toughened or laminated.</li><li><b>Escape windows:</b> where a room needs one, the new window must keep a clear opening of at least 0.33 m², at least 450 mm high and 450 mm wide, with the bottom no more than 1100 mm above the floor.</li><li><b>Ventilation:</b> trickle vents and opening areas should be no worse than before.</li></ul>
+<p>Making an opening wider or taller, or work on flats and on homes with a floor more than 4.5 m above the ground, can need a warrant. Listed buildings and conservation areas can also need planning or listed building consent before windows change. We check this with you before we quote.</p>`;
+const rulesLinks = `<p class="src">Source: <a href="https://www.gov.scot/publications/building-standards-technical-handbook-2022-domestic/6-energy/6-2-building-insulation-envelope/" rel="noopener">Scottish building standards, domestic handbook, section 6.2</a>; local authority guidance on replacement windows.</p>`;
+
+// ----- HOME extra content
+const homeIntro = `<section class="wrap sec"><div class="two"><div><h2>Windows and doors in West Lothian</h2><p class="lead">A local fitting company based in Livingston.</p></div><div class="prose">
+<p>Central Belt Windows fits replacement windows and doors across West Lothian and the Central Belt, from Bathgate, Livingston and Linlithgow out to Falkirk, west Edinburgh and the towns along the M8 towards Glasgow. We are a registered Scottish company (${CO}, since 2012) and the same small team surveys, measures and fits every job.</p>
+<p>Most of our work is double glazing: new uPVC and aluminium windows, sash and case windows for tenements and older homes, composite and uPVC doors, French, patio and bifold doors, and Velux roof windows. We also do the repairs other firms turn down, such as replacing a single misted glass unit, fixing a uPVC door lock or re-hanging a dropped window, so you don't have to replace a whole window to fix one fault.</p>
+<p>Not sure what you need? Send us a photo and your postcode and we will tell you honestly whether it is a repair or a replacement.</p></div></div></section>`;
+
+// ----- WINDOWS
+const winFaq2 = [
+ ['How much do replacement windows cost?','It depends on the size, style, colour, glass and how easy the openings are to reach. We give a written price after measuring, and you can text us photos first for a rough idea.'],
+ ['Do I need a building warrant to replace my windows in Scotland?','Not for like-for-like replacements in a house. The windows must still meet the building standards for energy, safety glass, escape and ventilation. Changing the size of an opening, or work on some flats, can need a warrant.'],
+ ['What U-value should new windows have?','Scottish building standards ask for 1.6 W/m²K or better for replacement windows. Modern A-rated double glazing usually does better than that.'],
+ ['uPVC or aluminium?','uPVC is the most popular choice: warm, low maintenance and good value. Aluminium has slimmer frames and more glass, and costs more. We can show you both.'],
+ ['Is triple glazing worth it?','Triple glazing keeps a little more heat in and can cut noise, but it is heavier and costs more. For most homes in the Central Belt good double glazing is the better value; we will tell you if your house is an exception.'],
+ ['How long does fitting take?','Most windows are fitted in a few hours each, so a typical house takes one to three days. Windows are made to measure, so there is a wait between measuring and fitting.'],
+ ['Do you take the old windows away?','Yes. We remove and dispose of the old frames and glass and leave the house tidy.']
+];
+const windows2 = pagehead('Windows','Replacement windows','Replacement windows in West Lothian','New uPVC and aluminium windows, made to measure and fitted by our own team in Bathgate, Livingston and across the Central Belt.','stone-cottage-sash',ctaPair('a window quote'))+
+prose('Replacement windows made for Scottish homes',`<p>We replace windows in every kind of house you find in West Lothian and the Central Belt: sandstone tenements and terraces, harled ex-council homes, 1960s to 1990s houses in Livingston, bungalows, cottages and new-build estates. Every window is made to measure for its opening, so it fits properly and seals properly.</p>
+<p>Most people replace windows for one of four reasons: the house is cold or draughty, the glass keeps misting, the frames are rotten or failing, or the windows simply look tired. New A-rated double glazing helps with all four. If only one part has failed, we will say so; sometimes a <a href="/double-glazing-unit-replacement">new glass unit</a> or a <a href="/upvc-window-repairs">repair</a> is all you need.</p>`)+
+cardsSec('Window styles we fit','Pick a style, or ask us and we will suggest what suits the house.',[['casement','Casement windows','The most common style in Scotland. Side or top-hung openers, easy to use and good value.'],['tilt','Tilt and turn windows','Tilt in for air or swing fully in for cleaning. Handy upstairs and in flats.'],['sash','Sash and case windows','Sliding sashes that keep the look of a traditional window. <a href="/sash-and-case-windows">More on sash windows</a>.'],['bay','Bay and bow windows','New frames for bay windows, keeping the shape of the room.'],['casement','Georgian bar windows','Astragal-style bars for cottages and period houses.'],['casement','Obscure glass','Patterned or frosted glass for bathrooms, toilets and hallways.']])+
+prose('Frames and glass',`<h3>uPVC windows</h3><p>uPVC is warm, needs very little upkeep and is the best value for most homes. Frames come in white and in colours and woodgrain finishes such as anthracite grey, black, cream and oak.</p>
+<h3>Aluminium windows</h3><p>Aluminium frames are slimmer and stronger, so you get more glass and a more modern look. They cost more than uPVC and suit contemporary homes and extensions.</p>
+<h3>Double or triple glazing</h3><p>All our windows are double glazed with sealed units as standard. Triple glazing is available; it saves a little more heat and noise but adds weight and cost, so we only recommend it where it pays off.</p>`)+
+prose('Building standards for replacement windows in Scotland',rules+rulesLinks)+
+twoCol('How a replacement works','From first call to finished job.',['You call, text or email with photos and your postcode','We visit, measure every opening and go through styles, colours and glass','You get a written quote with no pressure to sign on the day','Windows are made to measure for your openings','Our team removes the old windows and fits the new ones','We finish inside and out, take the waste away and leave it tidy'])+
+`<section class="wrap sec" style="padding-bottom:0"><h2>Windows we have fitted</h2><p class="lead">Recent jobs by our team. <a href="/our-work">See all our work</a>.</p>${gallery(['sash-sky','brick-casement-pair','bay-window','georgian-sash','kitchen-window','sash-desk','living-room-window','bathroom-window'])}</section>`+
+faq(winFaq2)+related('/windows');
+
+// ----- SASH AND CASE
+const sashFaq = [
+ ['What is a sash and case window?','It is the traditional Scottish window with two sashes that slide up and down inside a box frame, the case. You see them on most tenements, Victorian villas and older cottages.'],
+ ['Can new sash windows look like the originals?','Yes. Modern sash and case windows keep the sliding sashes, the proportions and options such as astragal bars and horns, with sealed double glazing and modern draught seals.'],
+ ['Do I need permission to replace sash windows?','In a listed building or a conservation area you may need planning or listed building consent, and the council may want the windows to match the originals closely. In flats, check with your factor too. We help you find out before we quote.'],
+ ['Are sash windows draughty?','Old ones often are, because the timber and seals have worn. New sash and case windows have brush seals all round and sealed glass units, so they are much warmer.'],
+ ['Can you repair my existing sash windows instead?','Tell us what is wrong and send photos. Some faults can be fixed; if the frames are rotten or the house is losing a lot of heat, replacement is usually better value.']
+];
+const sash = pagehead('Sash and case windows','Sash and case windows','Sash and case windows in West Lothian and the Central Belt','New sash and case windows for tenements, villas and cottages, with the traditional look and modern double glazing.','sash-sky',ctaPair('a sash and case window quote'))+
+prose('The Scottish sash window, made warm',`<p>The sash and case window is the classic Scottish window: two sashes sliding up and down in a box case. Most tenements in Glasgow and Edinburgh, and many older homes in Linlithgow, Bathgate, Falkirk and the West Lothian villages, still have them. Original timber sashes are often draughty, rattle in the wind, stick or are rotting at the cills.</p>
+<p>We fit new sash and case windows that keep the proportions and the sliding action of the originals, with sealed double glazing, draught seals all round and modern locks. Options include astragal (Georgian) bars, horns on the sashes, and white, cream or coloured finishes, so the new windows suit the building.</p>`)+
+cardsSec('Signs your sash windows need replacing','If you see several of these, it is time to look at new windows.',[['wind','Draughts and rattles','Cold air round the sashes and rattling in the wind.'],['sash','Sashes that stick','Sashes that will not open, or drop when you open them.'],['drop','Rot at the cills','Soft or flaking timber at the bottom rails and cills.'],['casement','Single glazing','Cold glass, condensation and high heating bills.']])+
+prose('Tenements, flats and conservation areas',`<p>Sash windows on tenements and in conservation areas often need more than a quote. In a listed building or a conservation area, the council can require planning or listed building consent and may ask for windows that closely match the originals. In flats, the title deeds or the factor may also have rules about windows on the front of the building. We help you check before we price the job, and we have worked from scaffold and towers on multi-storey buildings, so access on upper floors is not a problem.</p>`)+
+prose('Building standards for replacement windows in Scotland',rules+rulesLinks)+
+`<section class="wrap sec" style="padding-bottom:0"><h2>Sash windows we have fitted</h2><p class="lead">Recent sash and case work. <a href="/our-work">See all our work</a>.</p>${gallery(['sash-sky','sash-view','sash-curtain','stone-cottage-sash'])}</section>`+
+faq(sashFaq)+related('/sash-and-case-windows');
+
+// ----- DOORS
+const doorFaq2 = [
+ ['Composite or uPVC door?','Composite doors have a solid core and a tougher skin, so they feel heavier, look more like timber and are more secure. uPVC doors cost less and suit back doors and porches.'],
+ ['How long does a new door take to fit?','Most front or back doors are fitted in a day. Doors are made to measure, so there is a wait between measuring and fitting.'],
+ ['Do new doors need a building warrant?','A like-for-like replacement door in a house does not normally need one, but it should meet the energy standard of 1.6 W/m²K, and glass low down must be safety glass. Widening the opening, for example for bifold doors, can need a warrant.'],
+ ['Can you fit French or bifold doors where I have a window now?','Often, yes, but it means making the opening bigger, which is building work and may need a warrant. We do general building as well, so we can look at the whole job.'],
+ ['Can you fix my existing door instead?','Yes. Locks, mechanisms, handles, hinges and dropped doors can usually be repaired. See our uPVC door repairs page.']
+];
+const doors2 = pagehead('Doors','Composite doors','Composite doors in West Lothian','Composite and uPVC front and back doors, plus French, patio and bifold doors, made to measure and fitted by our team across the Central Belt.','french-doors-brick',ctaPair('a door quote'))+
+prose('Front and back doors that keep the weather out',`<p>A good front door keeps the house warm, keeps it secure and is the first thing people see. We fit composite doors and uPVC doors made to measure for your opening, with multi-point locks, a choice of colours, glass designs and furniture, and side panels or top lights where the opening has them.</p>
+<p>Composite doors have a solid insulated core inside a tough outer skin, so they are heavy, quiet and very hard to force. uPVC doors are lighter and cost less, which makes them a good choice for back doors, porches and utility rooms.</p>`)+
+cardsSec('Doors we fit','',[['door','Composite front doors','Solid, secure and available in many colours and glass designs.'],['door','uPVC front and back doors','Practical doors that need little upkeep.'],['casement','French doors','A pair of doors opening fully onto the garden or patio.'],['bifold','Bifold doors','Panels that fold back to open up most of the opening.'],['bifold','Sliding patio doors','Large glass panels that slide, so they need no room to swing.'],['lock','Locks and furniture','Multi-point locks, handles, letterplates and spyholes.']])+
+prose('Choosing the right door',`<h3>Security</h3><p>All our doors come with multi-point locking. Ask about anti-snap cylinders, which resist the most common way burglars attack uPVC and composite doors.</p>
+<h3>Warmth</h3><p>A replacement door in Scotland should reach a U-value of 1.6 W/m²K or better. Composite doors usually beat this comfortably.</p>
+<h3>Glass</h3><p>Glass in doors and glass less than 800 mm above the floor must be safety glass. Obscure patterns give light without people seeing in.</p>`)+
+`<section class="wrap sec" style="padding-bottom:0" id="patio"><h2>Doors we have fitted</h2><p class="lead">Recent jobs by our team. <a href="/our-work#doors">See all our doors</a>.</p>${gallery(['french-doors-brick','french-doors-inside','front-doors','front-door-inside'])}</section>`+
+faq(doorFaq2)+related('/doors');
+
+// ----- ROOF
+const roofFaq2 = [
+ ['Can you replace a Velux window in the same opening?','Usually, yes. Most Velux roof windows can be replaced with a new window of the same size without disturbing the roof much, using new flashing.'],
+ ['My roof window leaks. Does it need replacing?','Not always. Leaks often come from worn flashing, seals or a blocked drain channel. We check it and tell you whether a repair or a new window is the better fix.'],
+ ['Can you add a new roof window to a loft?','Often. It depends on the rafters, the roof covering and the space inside. A new opening in the roof can need a building warrant; we will tell you before you commit.'],
+ ['Do you fit flat roof windows and roof lanterns?','Yes, we fit flat roof windows and roof lanterns on extensions and flat roofs.'],
+ ['Can you fit blinds?','Yes, blinds can be supplied and fitted with a new roof window, or added to an existing one.']
+];
+const roof2 = pagehead('Roof windows','Velux window replacement','Velux and roof window replacement in West Lothian','Replacement roof windows, new loft windows, flat roof windows and roof lanterns, fitted by window specialists rather than general roofers.','flat-roof-window',ctaPair('a roof window quote'))+
+prose('Roof windows fitted by window specialists',`<p>Most roof windows in Scottish homes are 20 or 30 years old by now. Typical problems are leaks round the frame, misted or cracked glass, handles and hinges that no longer work, and draughts. We replace old Velux and other roof windows with new ones, usually in the same opening, with new flashing so the roof stays watertight.</p>
+<p>We also fit new roof windows to bring light into lofts, attic rooms and extensions, and flat roof windows and roof lanterns on flat-roofed extensions.</p>`)+
+cardsSec('Roof window jobs','Tell us what you have and what you want.',[['roof','Velux replacement','A new roof window in the existing opening, with new flashing.'],['roof','New loft window','Daylight and air for a loft or attic room.'],['drop','Leaks and condensation','We find the cause and tell you whether to repair or replace.'],['roof','Flat roof windows','Fixed or opening windows for flat roofs.'],['roof','Roof lanterns','Glazed lanterns that flood an extension with light.'],['casement','Blinds','Blackout and other blinds fitted to new or existing windows.']])+
+prose('What to send us',`<p>For a quick price, send a photo of the window from inside, a photo of the roof outside if you can, and the code on the data plate. On Velux windows the plate is at the top of the window when it is open, and the code (for example MK04 or CK02) gives the size. Tell us your postcode and whether the window is easy to reach.</p>`)+
+`<section class="wrap sec" style="padding-bottom:0"><h2>Roof windows we have fitted</h2><p class="lead">Flat roof windows, roof lanterns and dormers. <a href="/our-work#roof-windows">See all</a>.</p>${gallery(['roof-window-open','roof-window-glass','roof-lantern','dormer'])}</section>`+
+faq(roofFaq2)+related('/roof-windows');
+
+// ----- DG UNIT REPLACEMENT
+const dguFaq = [
+ ['Why is there condensation between my window panes?','The seal round the sealed glass unit has failed, so damp air gets into the gap between the panes. You cannot wipe it off, and it will not go away by itself.'],
+ ['Do I need a new window or just new glass?','If the frame is sound and the window opens and closes properly, you only need a new sealed unit. That costs a fraction of a new window.'],
+ ['How do I get a price?','Text a photo of the window and your postcode to '+MOB+', or email it to us. We reply with a price, then measure each unit exactly before ordering.'],
+ ['How long does it take?','Sealed units are made to measure, so there is a short wait after measuring. Fitting usually takes well under an hour per window.'],
+ ['Can you fit toughened or obscure glass?','Yes. Units can be made with toughened or laminated safety glass, obscure patterns for bathrooms, and low-E glass that keeps more heat in.'],
+ ['Is the old unit taken away?','Yes, we take away the old glass.']
+];
+const dgu = pagehead('Double glazing unit replacement','Repairs · misted and broken glass','Double glazing unit replacement in West Lothian','Misted windows, blown double glazing or a cracked pane? We replace just the sealed glass unit and keep your frame, across Bathgate, Livingston and the Central Belt.','clear-window',`<a class="btn btn-p" href="sms:${MOBH}">Text a photo for a price</a><a class="btn btn-d" href="tel:${TELH}">Call ${TEL}</a>`)+
+prose('Replacement double glazing units',`<p>A double glazing unit is two panes of glass sealed together with a spacer, and it is replaceable on its own. When the seal fails the window mists up between the panes, loses heat and looks dirty however often you clean it. When a pane cracks, the unit loses its seal too. In both cases the answer is usually a new sealed unit, not a new window.</p>
+<p>We measure the existing unit, order a new one made to size, then take out the old glass and fit the new unit in your existing frame. While we are there we can check handles, hinges and seals, and fix those too if needed.</p>`)+
+cardsSec('Signs your sealed unit has failed','If you see any of these, the glass unit needs replacing.',[['drop','Fog between the panes','Mist you can\'t wipe off from either side.'],['drop','Droplets inside','Moisture trapped in the gap between the glass.'],['drop','White marks','Cloudy streaks left when trapped moisture dries.'],['casement','Cracked or broken glass','A crack lets air in and the unit stops insulating.']])+
+prose('Glass options',`<ul><li><b>Low-E double glazing:</b> modern energy-saving glass, warmer than the units in most older windows.</li><li><b>Toughened or laminated glass:</b> needed in doors and anywhere less than 800 mm above the floor.</li><li><b>Obscure glass:</b> patterned glass for bathrooms, toilets and front doors.</li><li><b>Georgian bars:</b> units with bars inside, to match existing windows.</li></ul>`)+
+twoCol('How it works','Quick and simple.',['Text or email a photo and your postcode','We reply with a price','A short visit to measure each unit exactly','Units are made to measure','We fit the new units in your existing frames','Old glass taken away'])+
+`<section class="wrap sec"><h2>Other repairs</h2><p class="lead">Small faults we fix all the time.</p><div class="cards">
+<a class="card" href="/upvc-window-repairs">${icon('wind',44)}<h3>uPVC window repairs</h3><p>Handles, hinges, locks and draughts.</p><span class="more">More →</span></a>
+<a class="card" href="/upvc-door-repairs">${icon('lock',44)}<h3>uPVC door repairs</h3><p>Locks, mechanisms, handles and dropped doors.</p><span class="more">More →</span></a>
+<a class="card" href="/roof-windows">${icon('roof',44)}<h3>Roof window repairs</h3><p>Leaks, misted glass and broken handles.</p><span class="more">More →</span></a></div></section>`+
+faq(dguFaq);
+
+// ----- UPVC DOOR REPAIRS
+const udrFaq = [
+ ['My uPVC door is hard to lock. What is wrong?','Usually the door has dropped or moved slightly, so the hooks and rollers no longer line up with the keeps. Adjusting the hinges and keeps often fixes it. If it is left, the mechanism can break.'],
+ ['Can you replace just the lock?','Yes. We can replace the cylinder (the part the key goes in), the gearbox or the whole multi-point locking strip, depending on what has failed.'],
+ ['What is an anti-snap lock?','A cylinder designed to resist snapping, a common way of breaking into uPVC and composite doors. Upgrading is quick and worth doing on any front or back door.'],
+ ['My key turns but the door will not open. Can you help?','Yes. This usually means the gearbox inside the door has broken. We can open the door and replace the mechanism.'],
+ ['Can you replace a door panel?','Yes. Cracked, faded or damaged uPVC door panels can be replaced without replacing the whole door.']
+];
+const udr = pagehead('uPVC door repairs','Repairs · doors','uPVC door repairs in West Lothian','uPVC door lock replacement, locking mechanisms, handles, hinges and panels, fixed across Bathgate, Livingston and the Central Belt.','front-door-inside',`<a class="btn btn-p" href="tel:${TELH}">Call ${TEL}</a><a class="btn btn-d" href="sms:${MOBH}">Text a photo</a>`)+
+prose('Fix the door, not replace it',`<p>Most uPVC and composite door problems come down to a few parts: the cylinder lock, the gearbox, the multi-point locking strip, the handles and the hinges. All of them can be replaced on their own. A door that is hard to lock, drops, scrapes or lets in a draught can usually be put right in one visit, for far less than a new door.</p>`)+
+cardsSec('uPVC door problems we fix','Each of these is a common, fixable fault.',[['lock','uPVC door lock replacement','New cylinder, including anti-snap upgrades.'],['lock','Locking mechanism','Broken gearbox or multi-point strip replaced.'],['door','Handle replacement','Loose, drooping or broken handles.'],['door','Door alignment','Dropped or catching doors re-hung and adjusted.'],['door','Panel replacement','Cracked or damaged door panels replaced.'],['wind','Seals and draughts','Worn gaskets and draught seals renewed.']])+
+prose('Warning signs to act on early',`<p>If you have to lift the handle hard, push the door or jiggle the key to lock it, the mechanism is under strain. Getting the door adjusted early usually costs much less than replacing a snapped gearbox later, and stops you being locked in or out.</p>`)+
+twoCol('What to send us','For a quick answer.',['A photo of the door from inside and outside','A photo of the edge of the door showing the lock and hooks','A short description of what happens when you lock it','Your postcode'])+
+faq(udrFaq)+related('/upvc-door-repairs');
+
+// ----- UPVC WINDOW REPAIRS
+const uwrFaq = [
+ ['My window will not close properly. Can it be fixed?','Usually. Worn friction hinges, a dropped sash or a broken handle or gearbox are the common causes, and all can be replaced.'],
+ ['Can you replace a window handle?','Yes, including locking handles and handles for tilt and turn windows. Bring or send a photo so we bring the right type.'],
+ ['My window lock is broken. Is that a security risk?','Yes, especially on ground floor windows. We can replace the handle, gearbox or locking points.'],
+ ['There is a draught round my window. What can be done?','The rubber gaskets may be worn or the sash may need adjusting so it closes tight. Both are quick fixes.'],
+ ['The glass is misted. Is that a repair?','Yes, the sealed unit can be replaced on its own. See double glazing unit replacement.']
+];
+const uwr = pagehead('uPVC window repairs','Repairs · windows','uPVC window repairs in West Lothian','Window handle replacement, broken locks, hinges, draughts and misted glass, fixed across Bathgate, Livingston and the Central Belt.','kitchen-window',`<a class="btn btn-p" href="tel:${TELH}">Call ${TEL}</a><a class="btn btn-d" href="sms:${MOBH}">Text a photo</a>`)+
+prose('Most window faults are a single part',`<p>uPVC windows are built from replaceable parts: handles, gearboxes, friction hinges, locking keeps, gaskets and the sealed glass unit. When one fails, it can be replaced on its own and the window will work like new. Before you price up new windows, it is worth having the old ones looked at.</p>`)+
+cardsSec('uPVC window problems we fix','',[['casement','Window handle replacement','Loose, broken or locking handles.'],['lock','Broken window locks','Gearboxes and locking points replaced.'],['tilt','Hinges','Friction hinges that stick, sag or no longer hold the window.'],['wind','Draughts','Worn gaskets replaced and sashes adjusted.'],['drop','Misted glass','<a href="/double-glazing-unit-replacement">New sealed unit</a>, frame kept.'],['casement','Dropped sashes','Windows that catch or will not close re-aligned.']])+
+prose('Repair or replace?',`<p>If the frames are sound, repairs are almost always better value. If several windows are failing at once, frames are discoloured or cracked, or the house is cold despite new glass, <a href="/windows">replacement windows</a> may make more sense. We will tell you honestly which is better.</p>`)+
+faq(uwrFaq)+related('/upvc-window-repairs');
+
+// ----- WEST LOTHIAN HUB
+const wl = pagehead('Double glazing West Lothian','West Lothian','Double glazing in West Lothian','Windows, doors and double glazing repairs across West Lothian, from our base in Livingston.','tenement-sandstone',ctaPair('a quote'))+
+prose('Local double glazing fitters',`<p>We are based in Deans, Livingston, and most of our work is within a short drive: Bathgate, Linlithgow, Armadale, Whitburn, Blackburn, Broxburn, Uphall, the Calders, Fauldhouse and the villages in between. Being local means we can measure up quickly, come back if anything needs adjusting, and fit repair jobs that larger firms from Edinburgh or Glasgow will not travel for.</p>
+<p>West Lothian has almost every kind of house: stone terraces and villas in Linlithgow and Bathgate, miners’ rows and harled council homes in the old pit villages, and the planned estates of Livingston new town. We fit windows and doors to suit all of them.</p>`)+
+prose('Bathgate',`<p>Bathgate has a mix of older stone houses in the town centre and Boghall, ex-council homes, and newer estates on the edges of town. We fit replacement windows and doors, sash and case windows for older properties, and repair misted glass and failing locks across the town.</p>`,'bathgate')+
+prose('Livingston',`<p>Our home base. Many Livingston houses were built from the 1960s to the 1990s, and the original double glazing in a lot of them is now past its best, with misted units, worn hinges and draughty frames. We replace windows and doors, and repair single faults, across Livingston’s districts from Deans and Knightsridge to Dedridge, Ladywell, Craigshill, Eliburn and Murieston.</p>`,'livingston')+
+prose('Linlithgow',`<p>Linlithgow has many older stone houses and a conservation area round the town centre and the palace. Sash and case windows are common, and changes to windows in the conservation area may need planning consent. See our <a href="/sash-and-case-windows">sash and case windows</a> page.</p>`,'linlithgow')+
+prose('Broxburn, Uphall, Armadale, Whitburn and Blackburn',`<p>We work in all of these towns regularly, on replacement windows and doors, roof windows and repairs. If you are in a West Lothian village that is not named here, we almost certainly cover it too.</p>`,'towns')+
+`<section class="wrap sec" style="padding-bottom:0"><h2>Our work</h2><p class="lead">Recent jobs by our team. <a href="/our-work">See all</a>.</p>${gallery(['stone-cottage-sash','bungalow-casement','georgian-casement','french-doors-brick'])}</section>`+
+related('');
+
+// ----- EXTRA CSS
+const css2 = `.prose-sec{padding-top:clamp(36px,5vw,56px);padding-bottom:0}.prose ul{padding-left:1.2em}.prose h3{font-size:19px;margin:22px 0 6px}.prose a{font-weight:600}.src{font-size:14px;color:var(--mute)!important}`;
 
 // ---------- HOME ----------
 const home = `<section class="hero">${img('hero-bay','hero-art',true)}<div class="wrap hero-in">
@@ -236,12 +395,12 @@ const home = `<section class="hero">${img('hero-bay','hero-art',true)}<div class
 <p class="good">${tick}<span id="f-msg">Good news: we cover Bathgate.</span></p>
 <div class="row"><a class="btn btn-p" id="f-go" href="/windows">See windows</a><a class="btn btn-d" id="f-mail" href="${quote('a quote')}">Get a quote</a></div>
 </form></div></section>
-<script>{const Q=[{l:'Type of window',o:['Casement','Tilt and turn','Sash-style','Bay or bow','Not sure yet'],go:'/windows',t:'See windows'},{l:'Type of door',o:['Front door','Back door','Patio door','Bifold door','French doors'],go:'/doors',t:'See doors'},{l:'Roof window job',o:['Replace a Velux','New roof window','Blinds or flashing','Not sure yet'],go:'/roof-windows',t:'See roof windows'},{l:"What's wrong?",o:['Misted glass','Lock or handle','Draughts','Something else'],go:'/misted-window-repair',t:'See repairs'}];
+<script>{const Q=[{l:'Type of window',o:['Casement','Tilt and turn','Sash-style','Bay or bow','Not sure yet'],go:'/windows',t:'See windows'},{l:'Type of door',o:['Front door','Back door','Patio door','Bifold door','French doors'],go:'/doors',t:'See doors'},{l:'Roof window job',o:['Replace a Velux','New roof window','Blinds or flashing','Not sure yet'],go:'/roof-windows',t:'See roof windows'},{l:"What's wrong?",o:['Misted glass','Lock or handle','Draughts','Something else'],go:'/double-glazing-unit-replacement',t:'See repairs'}];
 const f=document.getElementById('finder'),tabs=[...f.querySelectorAll('[role=tab]')],sel=document.getElementById('f-q'),town=document.getElementById('f-town'),msg=document.getElementById('f-msg'),go=document.getElementById('f-go'),mail=document.getElementById('f-mail'),ql=document.getElementById('f-ql');let cur=0;
 function upd(){const q=Q[cur];ql.textContent=q.l;if(sel.dataset.c!=cur){sel.innerHTML='';q.o.forEach(o=>{const e=document.createElement('option');e.textContent=o;sel.appendChild(e)});sel.dataset.c=cur}go.href=q.go;go.textContent=q.t;const t=town.value;msg.textContent=t==='Somewhere else'?'Tell us your postcode and we will let you know if we can help.':'Good news: we cover '+t+'.';const what=q.l.replace("What's wrong?",'Repair')+': '+sel.value;mail.href='mailto:${EMAIL}?subject='+encodeURIComponent('Quote request – '+sel.value+' – '+t)+'&body='+encodeURIComponent('Hello,\\n\\nI would like a quote.\\n\\n'+what+'\\nArea: '+t+'\\n\\nName:\\nPhone:\\nPostcode:\\n\\n(You can attach photos.)')}
 tabs.forEach(b=>b.addEventListener('click',()=>{cur=+b.dataset.i;tabs.forEach(x=>x.setAttribute('aria-selected',x===b));upd()}));sel.addEventListener('change',upd);town.addEventListener('change',upd);upd()}</script>
 
-<section class="wrap sec"><h2>How it works</h2><p class="lead">Three simple steps from first call to finished job.</p>
+${homeIntro}<section class="wrap sec" style="padding-top:0"><h2>How it works</h2><p class="lead">Three simple steps from first call to finished job.</p>
 <ol class="steps">${[['Tell us what you need','Call, text or email with the job and your postcode. Photos help.'],['We measure up','We visit, measure every opening and talk through styles, colours and glass.'],['Written quote, then we fit','You get a clear written price. Once you are happy, our team fits it.']].map(([t,d],i)=>`<li><div class="num"><span>${i+1}</span><i></i></div><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol></section>
 
 <section class="mist sec"><div class="wrap"><h2>What we do</h2><p class="lead">Windows are our main work. We also fit doors and roof windows, and take on general building jobs.</p>
@@ -257,7 +416,7 @@ tabs.forEach(b=>b.addEventListener('click',()=>{cur=+b.dataset.i;tabs.forEach(x=
 
 <section class="dark sec"><div class="wrap"><h2>Repair, replace or build</h2><p class="lead">Not every job needs a new window.</p>
 <div class="paths">
-<div class="path"><h3>Repair</h3><p>Misted double glazing, broken locks and handles, and draughty windows. Often just the glass or the part needs changing.</p><a href="/misted-window-repair">Repairs →</a></div>
+<div class="path"><h3>Repair</h3><p>Misted double glazing, broken locks and handles, and draughty windows. Often just the glass or the part needs changing.</p><a href="/double-glazing-unit-replacement">Repairs →</a></div>
 <div class="path"><h3>Replace</h3><p>New windows and doors measured for your openings and fitted by our team.</p><a href="/windows">Replacement windows →</a></div>
 <div class="path"><h3>Build</h3><p>General building work, including openings and jobs around new windows and doors. Ask us about your project.</p><a href="/contact">Talk to us →</a></div>
 </div></div></section>
@@ -346,8 +505,8 @@ document.addEventListener('keydown',e=>{if(!d.open)return;if(e.key==='ArrowLeft'
 let x0=null;d.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});d.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));x0=null})}</script>`;
 
 // ---------- AREAS ----------
-const areas = pagehead('Areas','Areas we cover','Windows and doors across the Central Belt','We are based in Livingston, West Lothian, and work between Glasgow and Edinburgh. If your town is not listed, ask us.','tenement-sandstone',ctaPair('a quote'))+
-`<section class="wrap sec">${[['West Lothian',['Bathgate','Livingston','Linlithgow','Armadale','Whitburn','Blackburn','Broxburn','Uphall','West Calder','Mid Calder','East Calder','Fauldhouse']],['Falkirk area',['Falkirk',"Bo'ness",'Grangemouth','Polmont','Larbert']],['Edinburgh west',['South Queensferry','Kirkliston','Ratho','Balerno','Currie','Edinburgh West']],['North Lanarkshire & Glasgow east',['Shotts','Harthill','Airdrie','Coatbridge','Cumbernauld','Motherwell','Wishaw','Glasgow East']]].map(([r,ts])=>`<h2 style="font-size:24px;margin:28px 0 14px">${r}</h2><div class="chips">${ts.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`).join('')}</section>`;
+const areas = pagehead('Areas','Areas we cover','Windows and doors across the Central Belt','We are based in Livingston, West Lothian, and work between Glasgow and Edinburgh. If your town is not listed, ask us. See also <a href="/double-glazing-west-lothian">double glazing in West Lothian</a>.','tenement-sandstone',ctaPair('a quote'))+
+`<section class="wrap sec" style="padding-bottom:0"><div class="prose"><p>Our base is in Livingston, so most of our jobs are in West Lothian: see <a href="/double-glazing-west-lothian">double glazing in West Lothian</a> for Bathgate, Livingston, Linlithgow and the towns around them. We also travel east to South Queensferry, Kirkliston, Ratho, Balerno, Currie and the west side of Edinburgh; north to Falkirk, Bo'ness, Grangemouth, Polmont and Larbert; and west along the M8 to Shotts, Harthill, Airdrie, Coatbridge, Cumbernauld, Motherwell and Wishaw.</p><p>For bigger jobs, such as several windows, a full house or a block of flats, we cover the whole Central Belt. For single repairs we mainly work within West Lothian and the towns next to it; if you are further away, send a photo and we will tell you straight whether we can help.</p></div></section><section class="wrap sec">${[['West Lothian',['Bathgate','Livingston','Linlithgow','Armadale','Whitburn','Blackburn','Broxburn','Uphall','West Calder','Mid Calder','East Calder','Fauldhouse']],['Falkirk area',['Falkirk',"Bo'ness",'Grangemouth','Polmont','Larbert']],['Edinburgh west',['South Queensferry','Kirkliston','Ratho','Balerno','Currie','Edinburgh West']],['North Lanarkshire & Glasgow east',['Shotts','Harthill','Airdrie','Coatbridge','Cumbernauld','Motherwell','Wishaw','Glasgow East']]].map(([r,ts])=>`<h2 style="font-size:24px;margin:28px 0 14px">${r}</h2><div class="chips">${ts.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`).join('')}</section>`;
 
 // ---------- CONTACT ----------
 const contact = pagehead('Contact','Contact','Get a quote or ask a question','Call, text or email. Tell us what you need and your postcode, and send photos if you can.','cottage-exterior','')+
@@ -370,25 +529,30 @@ const privacy = `<section class="wrap sec"><div class="prose"><nav class="crumb"
 <h2>Fonts</h2><p>This site loads its typeface from Google Fonts, which means your browser connects to Google's servers when you view it.</p></div></section>`;
 
 const P = {
-  '/': page({path:'/',title:'Windows & Doors in West Lothian & the Central Belt | Central Belt Windows',desc:'Replacement windows, doors, Velux roof windows and misted glass repairs from Bathgate and Livingston to Edinburgh and Glasgow. Call 01506 332319.',body:home,active:'/'}),
-  '/windows': page({path:'/windows',title:'Replacement Windows West Lothian | Central Belt Windows',desc:'Casement, tilt and turn, sash-style and bay windows, measured and fitted by our own team across West Lothian and the Central Belt.',body:windows,active:'/windows',extraHead:faqLd(winFaq)}),
-  '/doors': page({path:'/doors',title:'Front, Patio & Bifold Doors West Lothian | Central Belt Windows',desc:'Composite and uPVC front and back doors, French, patio and bifold doors fitted across West Lothian and the Central Belt.',body:doors,active:'/doors',extraHead:faqLd(doorFaq)}),
-  '/roof-windows': page({path:'/roof-windows',title:'Velux & Roof Window Replacement West Lothian | Central Belt Windows',desc:'Velux and roof window replacement and new roof windows for lofts and extensions across West Lothian and the Central Belt.',body:roof,active:'/roof-windows',extraHead:faqLd(roofFaq)}),
-  '/misted-window-repair': page({path:'/misted-window-repair',title:'Misted Window Repair Bathgate & West Lothian | Central Belt Windows',desc:'Misted or blown double glazing? We replace just the sealed glass unit and keep your frame. Text a photo for a price.',body:misted,active:'/misted-window-repair',extraHead:faqLd(mistFaq)}),
-  '/our-work': page({path:'/our-work',title:'Our Work – Windows & Doors We Have Fitted | Central Belt Windows',desc:'Photos of replacement windows, doors, garden rooms and roof windows fitted by our team across West Lothian and the Central Belt.',body:ourWork,active:'/our-work'}),
-  '/areas': page({path:'/areas',title:'Areas We Cover – West Lothian to Glasgow & Edinburgh | Central Belt Windows',desc:'Windows and doors fitted across West Lothian, Falkirk, west Edinburgh and North Lanarkshire.',body:areas,active:'/areas'}),
-  '/contact': page({path:'/contact',title:'Contact & Quotes | Central Belt Windows',desc:'Call 01506 332319, text 07967 206605 or email for a window, door or repair quote.',body:contact,active:'/contact'}),
-  '/privacy': page({path:'/privacy',title:'Privacy | Central Belt Windows',desc:'How Central Belt Windows (Ecotrait (UK) Ltd) handles your details.',body:privacy,active:''})
+  '/': page({path:'/',title:'Windows & Doors West Lothian | Central Belt Windows, Livingston',desc:'Local window and door fitters in Livingston covering West Lothian and the Central Belt: replacement windows, sash and case, composite doors, Velux and glass repairs.',body:home,active:'/',preload:'hero-bay'}),
+  '/windows': page({path:'/windows',title:'Replacement Windows West Lothian | uPVC & Aluminium | Central Belt Windows',desc:'Replacement windows made to measure and fitted by our own team in Bathgate, Livingston and the Central Belt. uPVC and aluminium, double or triple glazed.',body:windows2,active:'/windows',extraHead:faqLd(winFaq2),crumb:'Replacement windows'}),
+  '/sash-and-case-windows': page({path:'/sash-and-case-windows',title:'Sash and Case Windows West Lothian & Central Belt | Central Belt Windows',desc:'New sash and case windows for tenements, villas and cottages, with the traditional look and modern double glazing. Fitted across West Lothian and the Central Belt.',body:sash,active:'/sash-and-case-windows',extraHead:faqLd(sashFaq),crumb:'Sash and case windows',image:'sash-sky'}),
+  '/doors': page({path:'/doors',title:'Composite Doors West Lothian | Front, French & Bifold | Central Belt Windows',desc:'Composite and uPVC front and back doors, French, patio and bifold doors, made to measure and fitted across West Lothian and the Central Belt.',body:doors2,active:'/doors',extraHead:faqLd(doorFaq2),crumb:'Composite doors',image:'french-doors-brick'}),
+  '/roof-windows': page({path:'/roof-windows',title:'Velux Window Replacement West Lothian | Roof Windows | Central Belt Windows',desc:'Velux and roof window replacement, new loft windows, flat roof windows and roof lanterns, fitted by window specialists across West Lothian.',body:roof2,active:'/roof-windows',extraHead:faqLd(roofFaq2),crumb:'Velux window replacement',image:'flat-roof-window'}),
+  '/double-glazing-unit-replacement': page({path:'/double-glazing-unit-replacement',title:'Double Glazing Unit Replacement West Lothian | Misted Windows | Central Belt Windows',desc:'Misted or broken double glazing? We replace just the sealed glass unit and keep your frame. Bathgate, Livingston and the Central Belt. Text a photo for a price.',body:dgu,active:'/double-glazing-unit-replacement',extraHead:faqLd(dguFaq),crumb:'Double glazing unit replacement',image:'clear-window'}),
+  '/upvc-door-repairs': page({path:'/upvc-door-repairs',title:'uPVC Door Repairs West Lothian | Lock Replacement | Central Belt Windows',desc:'uPVC door lock replacement, locking mechanisms, handles, hinges, panels and dropped doors fixed across Bathgate, Livingston and the Central Belt.',body:udr,active:'/double-glazing-unit-replacement',extraHead:faqLd(udrFaq),crumb:'uPVC door repairs',image:'front-door-inside'}),
+  '/upvc-window-repairs': page({path:'/upvc-window-repairs',title:'uPVC Window Repairs West Lothian | Handles, Locks, Hinges | Central Belt Windows',desc:'Window handle replacement, broken locks, hinges, draughts and misted glass fixed across Bathgate, Livingston and the Central Belt.',body:uwr,active:'/double-glazing-unit-replacement',extraHead:faqLd(uwrFaq),crumb:'uPVC window repairs',image:'kitchen-window'}),
+  '/double-glazing-west-lothian': page({path:'/double-glazing-west-lothian',title:'Double Glazing West Lothian | Bathgate, Livingston, Linlithgow | Central Belt Windows',desc:'Local double glazing fitters in Livingston covering Bathgate, Linlithgow, Broxburn, Armadale, Whitburn and all of West Lothian. Windows, doors and repairs.',body:wl,active:'/areas',crumb:'Double glazing West Lothian',image:'tenement-sandstone'}),
+  '/our-work': page({path:'/our-work',title:'Our Work – Windows & Doors We Have Fitted | Central Belt Windows',desc:'Photos of replacement windows, doors, garden rooms, roof windows and a stairwell glazing project by our team across West Lothian and the Central Belt.',body:ourWork,active:'/our-work',crumb:'Our work'}),
+  '/areas': page({path:'/areas',title:'Areas We Cover – West Lothian to Glasgow & Edinburgh | Central Belt Windows',desc:'Windows and doors fitted across West Lothian, Falkirk, west Edinburgh and North Lanarkshire.',body:areas,active:'/areas',crumb:'Areas we cover'}),
+  '/contact': page({path:'/contact',title:'Contact & Quotes | Central Belt Windows',desc:'Call 01506 332319, text 07967 206605 or email for a window, door or repair quote.',body:contact,active:'/contact',crumb:'Contact'}),
+  '/privacy': page({path:'/privacy',title:'Privacy | Central Belt Windows',desc:'How Central Belt Windows (Ecotrait (UK) Ltd) handles your details.',body:privacy,active:'',crumb:'Privacy'})
 };
 const notFound = page({path:'/',title:'Page not found | Central Belt Windows',desc:'Page not found.',body:`<section class="wrap sec"><h1 style="font-size:40px;margin-bottom:14px">Page not found</h1><p class="lead">That page doesn't exist. Try the home page or call ${TEL}.</p><a class="btn btn-p" href="/">Home page</a></section>`,active:''});
 
 const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34"><rect x="2" y="2" width="30" height="30" rx="7" fill="#0F6E6E"/><path d="M9 9h16v16H9zM17 9v16M9 17h8" stroke="#fff" stroke-width="2.4" fill="none"/></svg>`;
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.keys(P).map(p=>`<url><loc>${SITE}${p}</loc></url>`).join('')}</urlset>`;
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.keys(P).map(p=>`<url><loc>${SITE}${p}</loc><lastmod>${new Date().toISOString().slice(0,10)}</lastmod></url>`).join('')}</urlset>`;
+const llms = `# Central Belt Windows\n\n> Window and door fitters based in Livingston, West Lothian, Scotland. Trading name of ${CO} (company ${CONO}). Covers West Lothian and the Central Belt between Glasgow and Edinburgh.\n\nContact: ${TEL}, ${MOB}, ${EMAIL}. Registered office: ${ADDR}.\n\n## Services\n\n${Object.entries({'/windows':'Replacement windows (uPVC, aluminium, double/triple glazing)','/sash-and-case-windows':'Sash and case windows','/doors':'Composite, uPVC, French, patio and bifold doors','/roof-windows':'Velux and roof window replacement, flat roof windows, roof lanterns','/double-glazing-unit-replacement':'Double glazing unit replacement (misted or broken glass)','/upvc-door-repairs':'uPVC door repairs and lock replacement','/upvc-window-repairs':'uPVC window repairs','/double-glazing-west-lothian':'Double glazing in West Lothian (Bathgate, Livingston, Linlithgow and towns)','/our-work':'Photos of recent jobs','/contact':'Contact and quotes'}).map(([p,t])=>`- [${t}](${SITE}${p})`).join('\n')}\n`;
 const robots = `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`;
 
 const worker = `const PAGES=${JSON.stringify(P)};
 const NF=${JSON.stringify(notFound)};
-const FILES={'/site.css':[${JSON.stringify(css)},'text/css; charset=utf-8'],'/favicon.svg':[${JSON.stringify(favicon)},'image/svg+xml'],'/sitemap.xml':[${JSON.stringify(sitemap)},'application/xml'],'/robots.txt':[${JSON.stringify(robots)},'text/plain']};
+const FILES={'/site.css':[${JSON.stringify(css)},'text/css; charset=utf-8'],'/favicon.svg':[${JSON.stringify(favicon)},'image/svg+xml'],'/sitemap.xml':[${JSON.stringify(sitemap)},'application/xml'],'/robots.txt':[${JSON.stringify(robots)},'text/plain'],'/llms.txt':[${JSON.stringify(llms)},'text/plain; charset=utf-8']};
 const CANON='centralbeltwindows.co.uk';
 const SEC={'X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin','X-Frame-Options':'SAMEORIGIN','Strict-Transport-Security':'max-age=31536000'};
 export default{async fetch(req){const u=new URL(req.url);
