@@ -54,7 +54,7 @@ const heroArt = `<svg class="hero-art" viewBox="0 0 640 460" preserveAspectRatio
 
 const header = (active) => `<a class="skip" href="#main">Skip to content</a>
 <div class="topbar"><div class="wrap topbar-in"><span>Windows &amp; doors from Glasgow to Edinburgh</span><span class="tb-links"><a href="/areas">Areas we cover</a><a href="/double-glazing-unit-replacement">Repairs</a><a class="tb-tel" href="tel:${TELH}">${TEL}</a></span></div></div>
-<header class="wrap hdr"><a class="logo" href="/" aria-label="${NAME} home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="2" width="30" height="30" rx="7" fill="#0F6E6E"/><path d="M9 9h16v16H9zM17 9v16M9 17h8" stroke="#fff" stroke-width="2.4" fill="none"/></svg><span>Central Belt<b>Windows</b></span></a>
+<header class="wrap hdr"><a class="logo" href="/" aria-label="${NAME} home"><svg width="46" height="45" viewBox="0 0 66 64" aria-hidden="true"><path d="M4 30L33 6l29 24" fill="none" stroke="#262A2E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="16" y="28" width="34" height="30" rx="2" fill="#0F6E6E"/><path d="M33 28v30M16 43h34" stroke="#fff" stroke-width="3.5"/></svg><span class="lt"><span class="l1">Central Belt</span><span class="l2">WINDOWS &amp; DOORS</span></span></a>
 <nav aria-label="Main" class="nav">${[['/windows','Windows'],['/sash-and-case-windows','Sash & case'],['/doors','Doors'],['/roof-windows','Roof windows'],['/double-glazing-unit-replacement','Repairs'],['/our-work','Our work'],['/areas','Areas'],['/contact','Contact']].map(([h,t])=>`<a href="${h}"${active===h?' aria-current="page"':''}>${t}</a>`).join('')}</nav>
 <a class="btn btn-p hdr-cta" href="/contact">Request a quote</a></header>`;
 
@@ -90,7 +90,7 @@ img,svg{max-width:100%}
 .tb-links{display:flex;flex-wrap:wrap;gap:20px}.tb-tel{color:#fff!important;font-weight:700}
 .hdr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding-top:16px;padding-bottom:16px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:600;font-size:19px;line-height:1}
-.logo b{font-weight:800;margin-left:5px}
+.logo .lt{display:flex;flex-direction:column}.logo .l1{font-weight:800;font-size:22px;letter-spacing:-.02em}.logo .l2{font-weight:600;font-size:10.5px;letter-spacing:.16em;color:var(--teal);margin-top:5px}
 .nav{display:flex;flex-wrap:wrap;gap:6px 24px;font-weight:600;font-size:15px}
 .nav a{color:var(--ink);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
 .nav a:hover,.nav a[aria-current]{color:var(--teal);border-bottom-color:var(--teal)}
@@ -203,7 +203,7 @@ const ld = {
   '@context':'https://schema.org','@type':'HomeAndConstructionBusiness',name:NAME,legalName:CO,url:SITE+'/',telephone:TELH,email:EMAIL,
   address:{'@type':'PostalAddress',streetAddress:'32 Deans South, Deans',addressLocality:'Livingston',postalCode:'EH54 8DP',addressRegion:'West Lothian',addressCountry:'GB'},
   areaServed:['West Lothian','Falkirk','North Lanarkshire','Edinburgh','Glasgow'].map(n=>({'@type':'AdministrativeArea',name:n})),
-  vatID:'GB'+VAT,identifier:CONO,image:SITE+'/img/stone-cottage-sash.webp',logo:SITE+'/img/apple-touch-icon.png',foundingDate:'2012-03-19',knowsAbout:['Replacement windows','Sash and case windows','Composite doors','Velux roof windows','Double glazing unit replacement']
+  vatID:'GB'+VAT,identifier:CONO,image:SITE+'/img/stone-cottage-sash.webp',logo:SITE+'/img/logo.png',foundingDate:'2012-03-19',knowsAbout:['Replacement windows','Sash and case windows','Composite doors','Velux roof windows','Double glazing unit replacement']
 };
 
 const CSSV = (await import('node:crypto')).createHash('md5').update(css).digest('hex').slice(0,8);
@@ -517,7 +517,7 @@ const P = {
 };
 const notFound = page({path:'/',title:'Page not found | Central Belt Windows',desc:'Page not found.',body:`<section class="wrap sec"><h1 style="font-size:40px;margin-bottom:14px">Page not found</h1><p class="lead">That page doesn't exist. Try the home page or call ${TEL}.</p><a class="btn btn-p" href="/">Home page</a></section>`,active:''});
 
-const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34"><rect x="2" y="2" width="30" height="30" rx="7" fill="#0F6E6E"/><path d="M9 9h16v16H9zM17 9v16M9 17h8" stroke="#fff" stroke-width="2.4" fill="none"/></svg>`;
+const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#0F6E6E"/><path d="M10 32L32 14l22 18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="21" y="31" width="22" height="20" fill="#fff"/><path d="M32 31v20M21 41h22" stroke="#0F6E6E" stroke-width="3"/></svg>`;
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.keys(P).map(p=>`<url><loc>${SITE}${p}</loc><lastmod>${new Date().toISOString().slice(0,10)}</lastmod></url>`).join('')}</urlset>`;
 const llms = `# Central Belt Windows\n\n> Window and door fitters based in Livingston, West Lothian, Scotland. Trading name of ${CO} (company ${CONO}). Covers West Lothian and the Central Belt between Glasgow and Edinburgh.\n\nContact: ${TEL}, ${MOB}, ${EMAIL}. Registered office: ${ADDR}.\n\n## Services\n\n${Object.entries({'/windows':'Replacement windows (uPVC, aluminium, double/triple glazing)','/sash-and-case-windows':'Sash and case windows','/doors':'Composite, uPVC, French, patio and bifold doors','/roof-windows':'Velux and roof window replacement, flat roof windows','/double-glazing-unit-replacement':'Double glazing unit replacement (misted or broken glass)','/double-glazing-west-lothian':'Double glazing in West Lothian (Bathgate, Livingston, Linlithgow and towns)','/our-work':'Photos of recent jobs','/contact':'Contact and quotes'}).map(([p,t])=>`- [${t}](${SITE}${p})`).join('\n')}\n`;
 const robots = `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`;
