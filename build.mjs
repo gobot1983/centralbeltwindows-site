@@ -94,7 +94,7 @@ img,svg{max-width:100%}
 .nav{display:flex;flex-wrap:wrap;gap:6px 24px;font-weight:600;font-size:15px}
 .nav a{color:var(--ink);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
 .nav a:hover,.nav a[aria-current]{color:var(--teal);border-bottom-color:var(--lime)}
-@media(max-width:760px){.hdr-cta{display:none}.nav{order:3;width:100%;gap:4px 16px;font-size:14px}.topbar-in>span:first-child{display:none}}
+@media(min-width:761px) and (max-width:1279px){.hdr{gap:12px 14px}.nav{gap:4px 15px;font-size:14px}.hdr-cta{padding:0 16px;font-size:14px}}@media(min-width:761px) and (max-width:1099px){.nav{order:3;width:100%;gap:4px 20px}}@media(max-width:760px){.hdr-cta{display:none}.nav{order:3;width:100%;gap:4px 16px;font-size:14px}.topbar-in>span:first-child{display:none}}
 .hero{position:relative;background:var(--ink);color:#fff;overflow:hidden}
 .hero-art{position:absolute;inset:0;width:100%;height:100%}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(38,42,46,.96) 0%,rgba(38,42,46,.82) 42%,rgba(38,42,46,.1) 75%)}
@@ -205,7 +205,7 @@ const ld = {
   '@context':'https://schema.org','@type':'HomeAndConstructionBusiness',name:NAME,legalName:CO,url:SITE+'/',telephone:TELH,email:EMAIL,
   address:{'@type':'PostalAddress',streetAddress:'32 Deans South, Deans',addressLocality:'Livingston',postalCode:'EH54 8DP',addressRegion:'West Lothian',addressCountry:'GB'},
   areaServed:['West Lothian','Falkirk','North Lanarkshire','Edinburgh','Glasgow'].map(n=>({'@type':'AdministrativeArea',name:n})),
-  vatID:'GB'+VAT,identifier:CONO,image:SITE+'/img/stone-cottage-sash.webp',logo:SITE+'/img/logo.png',foundingDate:'2012-03-19',knowsAbout:['Replacement windows','Sash and case windows','Composite doors','Velux roof windows','Skylights','Double glazing unit replacement']
+  vatID:'GB'+VAT,identifier:CONO,image:SITE+'/img/stone-cottage-sash.webp',logo:SITE+'/img/logo-central-belt-windows.png',foundingDate:'2012-03-19',knowsAbout:['Replacement windows','Sash and case windows','Composite doors','Velux roof windows','Skylights','Double glazing unit replacement']
 };
 
 const CSSV = (await import('node:crypto')).createHash('md5').update(css).digest('hex').slice(0,8);
